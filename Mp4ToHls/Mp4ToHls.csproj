@@ -12,6 +12,10 @@
 		<!-- Spanish is the default/fallback language; English (en) ships as a satellite assembly -->
 		<NeutralLanguage>es</NeutralLanguage>
 
+		<!-- Use CsWinRT only to deploy the newer WinRT.Runtime; do not run its projection
+		     generator (the full Windows SDK / Platform.xml is not installed in this environment). -->
+		<CsWinRTEnabled>false</CsWinRTEnabled>
+
 		<MauiXamlInflator>SourceGen</MauiXamlInflator>
 
 		<!-- Display name -->
@@ -32,10 +36,10 @@
 
 	<ItemGroup>
 		<!-- App Icon -->
-		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#636B2F" />
 
 		<!-- Splash Screen -->
-		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#636B2F" BaseSize="128,128" />
 
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
@@ -51,6 +55,12 @@
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
+		<PackageReference Include="Syncfusion.Maui.Toolkit" Version="1.0.13" />
+		<!-- Syncfusion.Maui.Toolkit 1.0.13 (net10-windows) is built against WinRT.Runtime
+		     2.3.1.0. The default Windows SDK projection only deploys 2.2.0.0, which causes a
+		     runtime "Could not load WinRT.Runtime 2.3.1.0". Referencing CsWinRT 2.3.1 deploys
+		     the matching WinRT.Runtime (forward-compatible with our 2.2-built projections). -->
+		<PackageReference Include="Microsoft.Windows.CsWinRT" Version="2.3.1" />
 	</ItemGroup>
 
 	<ItemGroup>

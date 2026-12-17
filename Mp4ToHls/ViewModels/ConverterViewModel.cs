@@ -76,6 +76,7 @@ public class ConverterViewModel : INotifyPropertyChanged
             if (SetProperty(ref _isConverting, value))
             {
                 OnPropertyChanged(nameof(IsNotConverting));
+                OnPropertyChanged(nameof(IsStartingConversion));
                 (StartConversionCommand as Command)?.ChangeCanExecute();
                 (CancelCommand as Command)?.ChangeCanExecute();
             }
@@ -83,6 +84,9 @@ public class ConverterViewModel : INotifyPropertyChanged
     }
 
     public bool IsNotConverting => !IsConverting;
+
+    /// <summary>True while converting but before any real progress arrives (spinner is indeterminate).</summary>
+    public bool IsStartingConversion => IsConverting && Progress <= 0d;
 
     private string _conversionStatus = AppResources.StatusReady;
     public string ConversionStatus
@@ -98,7 +102,10 @@ public class ConverterViewModel : INotifyPropertyChanged
         set
         {
             if (SetProperty(ref _progress, value))
+            {
                 OnPropertyChanged(nameof(ProgressPercent));
+                OnPropertyChanged(nameof(IsStartingConversion));
+            }
         }
     }
 

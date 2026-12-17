@@ -2,6 +2,7 @@ using Microsoft.Extensions.Logging;
 using Mp4ToHls.Services;
 using Mp4ToHls.ViewModels;
 using Mp4ToHls.Views;
+using Syncfusion.Maui.Toolkit.Hosting;
 
 namespace Mp4ToHls
 {
@@ -12,6 +13,7 @@ namespace Mp4ToHls
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+                .ConfigureSyncfusionToolkit()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");

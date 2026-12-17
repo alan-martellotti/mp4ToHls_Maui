@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:Mp4ToHls.ViewModels"
              xmlns:strings="clr-namespace:Mp4ToHls.Resources.Strings"
+             xmlns:progressbar="clr-namespace:Syncfusion.Maui.Toolkit.ProgressBar;assembly=Syncfusion.Maui.Toolkit"
              x:Class="Mp4ToHls.Views.ConverterPage"
              x:Name="PageRoot"
              x:DataType="vm:ConverterViewModel"
@@ -27,7 +28,6 @@
             <HorizontalStackLayout Grid.Column="1" Spacing="14" VerticalOptions="Center">
                 <ImageButton Source="{Binding OtherLanguageFlag}"
                              Command="{Binding ToggleLanguageCommand}"
-                             WidthRequest="36"
                              HeightRequest="24"
                              Aspect="AspectFit"
                              BackgroundColor="Transparent"
@@ -192,26 +192,6 @@
             </Border>
         </Grid>
 
-        <!-- Progress: full-width row, outside input/output -->
-        <Border Grid.Row="2"
-                IsVisible="{Binding IsConverting}"
-                StrokeThickness="0"
-                StrokeShape="RoundRectangle 14"
-                BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray900}}"
-                Padding="20,14">
-            <VerticalStackLayout Spacing="8">
-                <Grid ColumnDefinitions="*,Auto">
-                    <Label Grid.Column="0" Text="{Binding ConversionStatus}" FontSize="13" FontAttributes="Bold"
-                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}" />
-                    <Label Grid.Column="1" Text="{Binding ProgressPercent}" FontSize="13" FontAttributes="Bold"
-                           TextColor="{StaticResource Primary}" />
-                </Grid>
-                <ProgressBar Progress="{Binding Progress}" ProgressColor="{StaticResource Primary}" />
-                <Label Text="{Binding ProgressDetail}"
-                       FontSize="11" TextColor="{StaticResource Gray500}" />
-            </VerticalStackLayout>
-        </Border>
-
         <!-- Footer action buttons -->
         <Grid Grid.Row="3" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
             <Label Grid.Column="0" Text="{Binding ReadyText}" FontSize="13"
@@ -227,6 +207,51 @@
                     BackgroundColor="{StaticResource Primary}"
                     TextColor="White" FontAttributes="Bold"
                     CornerRadius="24" HeightRequest="48" WidthRequest="190" />
+        </Grid>
+
+        <!-- Loading screen overlay (Syncfusion SfCircularProgressBar) -->
+        <Grid Grid.Row="0" Grid.RowSpan="4"
+              IsVisible="{Binding IsConverting}"
+              BackgroundColor="#CC1F1F1F">
+            <Border StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray900}}"
+                    Padding="36,30"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+                <VerticalStackLayout Spacing="16" HorizontalOptions="Center">
+                    <progressbar:SfCircularProgressBar Progress="{Binding Progress}"
+                                                       Minimum="0"
+                                                       Maximum="1"
+                                                       IsIndeterminate="{Binding IsStartingConversion}"
+                                                       ProgressFill="{StaticResource Primary}"
+                                                       TrackFill="{StaticResource Secondary}"
+                                                       ProgressThickness="8"
+                                                       TrackThickness="8"
+                                                       WidthRequest="120"
+                                                       HeightRequest="120"
+                                                       HorizontalOptions="Center">
+                        <progressbar:SfCircularProgressBar.Content>
+                            <Label Text="{Binding ProgressPercent}"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"
+                                   TextColor="{StaticResource Primary}" />
+                        </progressbar:SfCircularProgressBar.Content>
+                    </progressbar:SfCircularProgressBar>
+
+                    <Label Text="{Binding ConversionStatus}"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center"
+                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}" />
+                    <Label Text="{Binding ProgressDetail}"
+                           FontSize="12"
+                           HorizontalTextAlignment="Center"
+                           TextColor="{StaticResource Gray500}" />
+                </VerticalStackLayout>
+            </Border>
         </Grid>
     </Grid>
 </ContentPage>
