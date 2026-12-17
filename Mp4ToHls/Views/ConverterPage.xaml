@@ -2,10 +2,12 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:Mp4ToHls.ViewModels"
+             xmlns:strings="clr-namespace:Mp4ToHls.Resources.Strings"
              x:Class="Mp4ToHls.Views.ConverterPage"
              x:Name="PageRoot"
              x:DataType="vm:ConverterViewModel"
-             Title="MP4 to HLS"
+             Title="{x:Static strings:AppResources.WindowTitle}"
+             Shell.NavBarIsVisible="False"
              BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray950}}">
 
     <!-- Full page, no scroll: header / two columns / progress / footer -->
@@ -22,10 +24,18 @@
                        FontSize="13"
                        TextColor="{StaticResource Gray500}" />
             </VerticalStackLayout>
-            <Label Grid.Column="1"
-                   Text="🎬"
-                   FontSize="40"
-                   VerticalOptions="Center" />
+            <HorizontalStackLayout Grid.Column="1" Spacing="14" VerticalOptions="Center">
+                <ImageButton Source="{Binding OtherLanguageFlag}"
+                             Command="{Binding ToggleLanguageCommand}"
+                             WidthRequest="36"
+                             HeightRequest="24"
+                             Aspect="AspectFit"
+                             BackgroundColor="Transparent"
+                             VerticalOptions="Center" />
+                <Label Text="🎬"
+                       FontSize="40"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
         </Grid>
 
         <!-- Two columns: Input | Output -->
@@ -40,7 +50,7 @@
                 <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="14">
 
                     <Label Grid.Row="0"
-                           Text="Input"
+                           Text="{x:Static strings:AppResources.InputTitle}"
                            FontSize="18"
                            FontAttributes="Bold"
                            TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}" />
@@ -48,14 +58,14 @@
                     <!-- Source buttons: files / folder -->
                     <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10">
                         <Button Grid.Column="0"
-                                Text="＋  Add MP4 Files"
+                                Text="{x:Static strings:AppResources.BtnAddFiles}"
                                 Command="{Binding AddFilesCommand}"
                                 BackgroundColor="{StaticResource Primary}"
                                 TextColor="White"
                                 CornerRadius="10"
                                 HeightRequest="44" />
                         <Button Grid.Column="1"
-                                Text="📁  Select Folder"
+                                Text="{x:Static strings:AppResources.BtnSelectFolder}"
                                 Command="{Binding SelectFolderCommand}"
                                 BackgroundColor="{StaticResource Secondary}"
                                 TextColor="{StaticResource Tertiary}"
@@ -75,7 +85,7 @@
                                 <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
                             </CollectionView.ItemsLayout>
                             <CollectionView.EmptyView>
-                                <Label Text="No files added yet.&#10;Use “Add MP4 Files” or “Select Folder”."
+                                <Label Text="{x:Static strings:AppResources.EmptyFilesMessage}"
                                        FontSize="13"
                                        HorizontalTextAlignment="Center"
                                        VerticalOptions="Center"
@@ -112,7 +122,7 @@
                     <Grid Grid.Row="3" ColumnDefinitions="*,Auto">
                         <Label Grid.Column="0" Text="{Binding FileCountText}" FontSize="12"
                                TextColor="{StaticResource Gray500}" VerticalOptions="Center" />
-                        <Button Grid.Column="1" Text="Clear all" FontSize="12"
+                        <Button Grid.Column="1" Text="{x:Static strings:AppResources.BtnClearAll}" FontSize="12"
                                 Command="{Binding ClearCommand}"
                                 BackgroundColor="Transparent" TextColor="{StaticResource Magenta}"
                                 Padding="0" />
@@ -129,14 +139,14 @@
                 <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" RowSpacing="14">
 
                     <Label Grid.Row="0"
-                           Text="Output"
+                           Text="{x:Static strings:AppResources.OutputTitle}"
                            FontSize="18"
                            FontAttributes="Bold"
                            TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}" />
 
                     <!-- Output folder (first) -->
                     <VerticalStackLayout Grid.Row="1" Spacing="4">
-                        <Label Text="Output Folder" FontSize="12" TextColor="{StaticResource Gray500}" />
+                        <Label Text="{x:Static strings:AppResources.OutputFolderLabel}" FontSize="12" TextColor="{StaticResource Gray500}" />
                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
                             <Border Grid.Column="0" StrokeThickness="0" StrokeShape="RoundRectangle 8"
                                     BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray950}}"
@@ -145,7 +155,7 @@
                                        LineBreakMode="TailTruncation" VerticalOptions="Center"
                                        TextColor="{StaticResource Gray500}" />
                             </Border>
-                            <Button Grid.Column="1" Text="Choose"
+                            <Button Grid.Column="1" Text="{x:Static strings:AppResources.BtnChoose}"
                                     Command="{Binding ChooseOutputFolderCommand}"
                                     BackgroundColor="{StaticResource Secondary}"
                                     TextColor="{StaticResource Tertiary}"
@@ -156,15 +166,15 @@
                     <!-- Resolution + Bitrate (same row) -->
                     <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="12">
                         <VerticalStackLayout Grid.Column="0" Spacing="4">
-                            <Label Text="Resolution" FontSize="12" TextColor="{StaticResource Gray500}" />
-                            <Picker Title="Select resolution"
+                            <Label Text="{x:Static strings:AppResources.ResolutionLabel}" FontSize="12" TextColor="{StaticResource Gray500}" />
+                            <Picker Title="{x:Static strings:AppResources.PickerResolutionTitle}"
                                     ItemsSource="{Binding Resolutions}"
                                     SelectedItem="{Binding SelectedResolution}"
                                     TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}" />
                         </VerticalStackLayout>
                         <VerticalStackLayout Grid.Column="1" Spacing="4">
-                            <Label Text="Bitrate" FontSize="12" TextColor="{StaticResource Gray500}" />
-                            <Picker Title="Select bitrate"
+                            <Label Text="{x:Static strings:AppResources.BitrateLabel}" FontSize="12" TextColor="{StaticResource Gray500}" />
+                            <Picker Title="{x:Static strings:AppResources.PickerBitrateTitle}"
                                     ItemsSource="{Binding Bitrates}"
                                     SelectedItem="{Binding SelectedBitrate}"
                                     TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}" />
@@ -173,7 +183,7 @@
 
                     <!-- Switches -->
                     <Grid Grid.Row="3" ColumnDefinitions="*,Auto">
-                        <Label Grid.Column="0" Text="Generate master playlist" FontSize="14"
+                        <Label Grid.Column="0" Text="{x:Static strings:AppResources.GenerateMasterPlaylist}" FontSize="14"
                                VerticalOptions="Center"
                                TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}" />
                         <Switch Grid.Column="1" IsToggled="{Binding GenerateMasterPlaylist}" OnColor="{StaticResource Primary}" />
@@ -206,13 +216,13 @@
         <Grid Grid.Row="3" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
             <Label Grid.Column="0" Text="{Binding ReadyText}" FontSize="13"
                    VerticalOptions="Center" TextColor="{StaticResource Gray500}" />
-            <Button Grid.Column="1" Text="Cancel"
+            <Button Grid.Column="1" Text="{x:Static strings:AppResources.BtnCancel}"
                     Command="{Binding CancelCommand}"
                     BackgroundColor="Transparent"
                     BorderColor="{StaticResource Gray300}" BorderWidth="1"
                     TextColor="{StaticResource Gray500}"
                     CornerRadius="24" HeightRequest="48" WidthRequest="130" />
-            <Button Grid.Column="2" Text="Start Conversion"
+            <Button Grid.Column="2" Text="{x:Static strings:AppResources.BtnStartConversion}"
                     Command="{Binding StartConversionCommand}"
                     BackgroundColor="{StaticResource Primary}"
                     TextColor="White" FontAttributes="Bold"

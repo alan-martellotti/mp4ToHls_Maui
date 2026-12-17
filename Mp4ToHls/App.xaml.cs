@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Mp4ToHls.Services;
 
 namespace Mp4ToHls
 {
@@ -6,6 +7,7 @@ namespace Mp4ToHls
     {
         public App()
         {
+            LocalizationManager.Initialize();
             InitializeComponent();
         }
 

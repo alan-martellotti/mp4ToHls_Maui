@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>MP4 to HLS</value>
+  </data>
+  <data name="HeaderTitle" xml:space="preserve">
+    <value>MP4 → HLS Converter</value>
+  </data>
+  <data name="HeaderSubtitle" xml:space="preserve">
+    <value>Convert your MP4 videos into HLS streaming format</value>
+  </data>
+  <data name="InputTitle" xml:space="preserve">
+    <value>Input</value>
+  </data>
+  <data name="BtnAddFiles" xml:space="preserve">
+    <value>＋  Add MP4 Files</value>
+  </data>
+  <data name="BtnSelectFolder" xml:space="preserve">
+    <value>📁  Select Folder</value>
+  </data>
+  <data name="EmptyFilesMessage" xml:space="preserve">
+    <value>No files added yet.
+Use “Add MP4 Files” or “Select Folder”.</value>
+  </data>
+  <data name="BtnClearAll" xml:space="preserve">
+    <value>Clear all</value>
+  </data>
+  <data name="OutputTitle" xml:space="preserve">
+    <value>Output</value>
+  </data>
+  <data name="OutputFolderLabel" xml:space="preserve">
+    <value>Output Folder</value>
+  </data>
+  <data name="BtnChoose" xml:space="preserve">
+    <value>Choose</value>
+  </data>
+  <data name="ResolutionLabel" xml:space="preserve">
+    <value>Resolution</value>
+  </data>
+  <data name="PickerResolutionTitle" xml:space="preserve">
+    <value>Select resolution</value>
+  </data>
+  <data name="BitrateLabel" xml:space="preserve">
+    <value>Bitrate</value>
+  </data>
+  <data name="PickerBitrateTitle" xml:space="preserve">
+    <value>Select bitrate</value>
+  </data>
+  <data name="GenerateMasterPlaylist" xml:space="preserve">
+    <value>Generate master playlist</value>
+  </data>
+  <data name="BtnCancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="BtnStartConversion" xml:space="preserve">
+    <value>Start Conversion</value>
+  </data>
+  <data name="StatusReady" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="StatusConverting" xml:space="preserve">
+    <value>Converting...</value>
+  </data>
+  <data name="StatusCompleted" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="StatusCancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="StatusFailed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="StatusFfmpegNotFound" xml:space="preserve">
+    <value>FFmpeg not found</value>
+  </data>
+  <data name="ProgressStarting" xml:space="preserve">
+    <value>Starting conversion…</value>
+  </data>
+  <data name="ProgressConverting" xml:space="preserve">
+    <value>Converting… {0}%</value>
+  </data>
+  <data name="ProgressConverted" xml:space="preserve">
+    <value>Converted {0} file(s) to {1}</value>
+  </data>
+  <data name="ProgressFfmpegRequired" xml:space="preserve">
+    <value>FFmpeg is required to convert.</value>
+  </data>
+  <data name="ProgressCancelled" xml:space="preserve">
+    <value>Conversion was cancelled.</value>
+  </data>
+  <data name="ProgressFailed" xml:space="preserve">
+    <value>Conversion failed.</value>
+  </data>
+  <data name="DialogDoneTitle" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="DialogDoneMessage" xml:space="preserve">
+    <value>Conversion completed successfully.</value>
+  </data>
+  <data name="DialogNoFilesTitle" xml:space="preserve">
+    <value>No files</value>
+  </data>
+  <data name="DialogNoFilesMessage" xml:space="preserve">
+    <value>Please add at least one MP4 file to convert.</value>
+  </data>
+  <data name="FilesSelected" xml:space="preserve">
+    <value>{0} files selected</value>
+  </data>
+  <data name="ReadyToConvert" xml:space="preserve">
+    <value>Ready to convert {0} files</value>
+  </data>
+  <data name="PickerSelectMp4Title" xml:space="preserve">
+    <value>Select MP4 files</value>
+  </data>
+  <data name="Mp4FileDescription" xml:space="preserve">
+    <value>MP4 file</value>
+  </data>
+  <data name="DialogOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="DialogError" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="DialogYes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="DialogNo" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="FfmpegInstallInstructions" xml:space="preserve">
+    <value>FFmpeg was not found on this system. It is required to convert MP4 files to HLS.
+
+How to install on Windows:
+
+Option 1 — winget (recommended):
+    winget install Gyan.FFmpeg
+
+Option 2 — Chocolatey:
+    choco install ffmpeg
+
+Option 3 — Manual:
+    1. Download from https://www.gyan.dev/ffmpeg/builds/
+    2. Extract it (e.g. to C:\ffmpeg)
+    3. Add the "bin" folder to your PATH environment variable
+
+After installing, restart the app and try again.</value>
+  </data>
+</root>

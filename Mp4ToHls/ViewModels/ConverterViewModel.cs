@@ -4,6 +4,8 @@ using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using Microsoft.Maui.Devices;
 using Microsoft.Maui.Storage;
+using Mp4ToHls;
+using Mp4ToHls.Resources.Strings;
 using Mp4ToHls.Services;
 
 namespace Mp4ToHls.ViewModels;
@@ -15,8 +17,8 @@ public class ConverterViewModel : INotifyPropertyChanged
     private readonly IFolderPickerService _folderPickerService;
     private CancellationTokenSource? _cts;
 
-    public string Title { get; } = "MP4 → HLS Converter";
-    public string Subtitle { get; } = "Convert your MP4 videos into HLS streaming format";
+    public string Title { get; } = AppResources.HeaderTitle;
+    public string Subtitle { get; } = AppResources.HeaderSubtitle;
 
     public ObservableCollection<Mp4FileItem> Files { get; } = new();
 
@@ -31,6 +33,11 @@ public class ConverterViewModel : INotifyPropertyChanged
     public ICommand ChooseOutputFolderCommand { get; }
     public ICommand StartConversionCommand { get; }
     public ICommand CancelCommand { get; }
+    public ICommand ToggleLanguageCommand { get; }
+
+    /// <summary>Flag of the language you can switch TO (the one not currently active).</summary>
+    public string OtherLanguageFlag =>
+        LocalizationManager.OtherLanguage == LocalizationManager.Spanish ? "flag_es.png" : "flag_gb.png";
 
     private string? _selectedResolution;
     public string? SelectedResolution
@@ -77,7 +84,7 @@ public class ConverterViewModel : INotifyPropertyChanged
 
     public bool IsNotConverting => !IsConverting;
 
-    private string _conversionStatus = "Ready";
+    private string _conversionStatus = AppResources.StatusReady;
     public string ConversionStatus
     {
         get => _conversionStatus;
@@ -104,8 +111,8 @@ public class ConverterViewModel : INotifyPropertyChanged
         set => SetProperty(ref _progressDetail, value);
     }
 
-    public string FileCountText => $"{Files.Count} files selected";
-    public string ReadyText => $"Ready to convert {Files.Count} files";
+    public string FileCountText => string.Format(AppResources.FilesSelected, Files.Count);
+    public string ReadyText => string.Format(AppResources.ReadyToConvert, Files.Count);
 
     public ConverterViewModel(
         IConverterService converterService,
@@ -129,6 +136,7 @@ public class ConverterViewModel : INotifyPropertyChanged
         ChooseOutputFolderCommand = new Command(async () => await ChooseOutputFolderAsync());
         StartConversionCommand = new Command(async () => await StartConversionAsync(), () => !IsConverting);
         CancelCommand = new Command(Cancel, () => IsConverting);
+        ToggleLanguageCommand = new Command(ToggleLanguage);
 
         Files.CollectionChanged += (_, _) =>
         {
@@ -143,7 +151,7 @@ public class ConverterViewModel : INotifyPropertyChanged
         {
             var options = new PickOptions
             {
-                PickerTitle = "Select MP4 files",
+                PickerTitle = AppResources.PickerSelectMp4Title,
                 FileTypes = new FilePickerFileType(new Dictionary<DevicePlatform, IEnumerable<string>>
                 {
                     { DevicePlatform.WinUI, new[] { ".mp4" } },
@@ -221,20 +229,20 @@ public class ConverterViewModel : INotifyPropertyChanged
 
         if (Files.Count == 0)
         {
-            await _dialogService.ShowAlertAsync("No files", "Please add at least one MP4 file to convert.");
+            await _dialogService.ShowAlertAsync(AppResources.DialogNoFilesTitle, AppResources.DialogNoFilesMessage);
             return;
         }
 
         _cts = new CancellationTokenSource();
         IsConverting = true;
         Progress = 0;
-        ConversionStatus = "Converting...";
-        ProgressDetail = "Starting conversion…";
+        ConversionStatus = AppResources.StatusConverting;
+        ProgressDetail = AppResources.ProgressStarting;
 
         var progress = new Progress<double>(value =>
         {
             Progress = value;
-            ProgressDetail = $"Converting… {value * 100:0}%";
+            ProgressDetail = string.Format(AppResources.ProgressConverting, (value * 100).ToString("0"));
         });
 
         try
@@ -251,25 +259,25 @@ public class ConverterViewModel : INotifyPropertyChanged
                 _cts.Token);
 
             Progress = 1;
-            ConversionStatus = "Completed";
-            ProgressDetail = $"Converted {inputs.Count} file(s) to {OutputFolder}";
-            await _dialogService.ShowAlertAsync("Done", "Conversion completed successfully.");
+            ConversionStatus = AppResources.StatusCompleted;
+            ProgressDetail = string.Format(AppResources.ProgressConverted, inputs.Count, OutputFolder);
+            await _dialogService.ShowAlertAsync(AppResources.DialogDoneTitle, AppResources.DialogDoneMessage);
         }
         catch (FfmpegNotFoundException)
         {
-            ConversionStatus = "FFmpeg not found";
-            ProgressDetail = "FFmpeg is required to convert.";
-            await _dialogService.ShowAlertAsync("FFmpeg not found", FfmpegNotFoundException.InstallInstructions);
+            ConversionStatus = AppResources.StatusFfmpegNotFound;
+            ProgressDetail = AppResources.ProgressFfmpegRequired;
+            await _dialogService.ShowAlertAsync(AppResources.StatusFfmpegNotFound, FfmpegNotFoundException.InstallInstructions);
         }
         catch (OperationCanceledException)
         {
-            ConversionStatus = "Cancelled";
-            ProgressDetail = "Conversion was cancelled.";
+            ConversionStatus = AppResources.StatusCancelled;
+            ProgressDetail = AppResources.ProgressCancelled;
         }
         catch (Exception ex)
         {
-            ConversionStatus = "Failed";
-            ProgressDetail = "Conversion failed.";
+            ConversionStatus = AppResources.StatusFailed;
+            ProgressDetail = AppResources.ProgressFailed;
             await _dialogService.ShowErrorAsync(ex.Message);
         }
         finally
@@ -281,6 +289,16 @@ public class ConverterViewModel : INotifyPropertyChanged
     }
 
     private void Cancel() => _cts?.Cancel();
+
+    private void ToggleLanguage()
+    {
+        LocalizationManager.Toggle();
+
+        // Rebuild the UI so every localized string (XAML x:Static + this VM) is re-read
+        // in the new language.
+        if (Application.Current?.Windows.FirstOrDefault() is Window window)
+            window.Page = new AppShell();
+    }
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -312,7 +330,7 @@ public class Mp4FileItem
 
     public static Mp4FileItem FromPath(string path)
     {
-        var details = "MP4 file";
+        var details = AppResources.Mp4FileDescription;
         try
         {
             var info = new FileInfo(path);
